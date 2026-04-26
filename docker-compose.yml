@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    container_name: users-catalog-app
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/src/generated # Чтобы сгенерированный клиент не конфликтовал с локальным
+    restart: always
